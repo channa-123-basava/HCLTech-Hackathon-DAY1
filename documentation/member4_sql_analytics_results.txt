@@ -1,0 +1,854 @@
+--------------
+SELECT ROUND(SUM(net_sales), 2) AS total_revenue
+FROM Fact_Sales
+--------------
+
++---------------+
+| total_revenue |
++---------------+
+|  741399194.45 |
++---------------+
+--------------
+SELECT COUNT(DISTINCT transaction_id) AS total_transactions
+FROM Fact_Sales
+--------------
+
++--------------------+
+| total_transactions |
++--------------------+
+|               9985 |
++--------------------+
+--------------
+SELECT
+    p.product_id,
+    p.product_name,
+    SUM(f.quantity) AS total_quantity
+FROM Fact_Sales f
+JOIN Dim_Product p
+    ON f.product_key = p.product_key
+GROUP BY p.product_id, p.product_name
+ORDER BY total_quantity DESC, p.product_id
+LIMIT 10
+--------------
+
++------------+----------------+----------------+
+| product_id | product_name   | total_quantity |
++------------+----------------+----------------+
+| P0002      | Mixer 2        |            215 |
+| P0029      | Fan 29         |            211 |
+| P0096      | Iron 96        |            211 |
+| P0104      | Table 104      |            209 |
+| P0088      | Laptop 88      |            207 |
+| P0089      | Mobile 89      |            206 |
+| P0125      | Headphones 125 |            205 |
+| P0001      | Jacket 1       |            204 |
+| P0077      | Table 77       |            199 |
+| P0030      | Sofa 30        |            198 |
++------------+----------------+----------------+
+--------------
+SELECT
+    c.customer_id,
+    c.customer_name,
+    ROUND(SUM(f.net_sales), 2) AS total_purchase_value
+FROM Fact_Sales f
+JOIN Dim_Customer c
+    ON f.customer_key = c.customer_key
+GROUP BY c.customer_id, c.customer_name
+ORDER BY total_purchase_value DESC, c.customer_id
+LIMIT 5
+--------------
+
++-------------+---------------+----------------------+
+| customer_id | customer_name | total_purchase_value |
++-------------+---------------+----------------------+
+| C0465       | Sanjay 465    |           1990001.50 |
+| C0714       | Priya 714     |           1972192.95 |
+| C0598       | Anita 598     |           1852430.05 |
+| C0262       | Sneha 262     |           1842193.70 |
+| C0807       | Divya 807     |           1836698.10 |
++-------------+---------------+----------------------+
+--------------
+SELECT
+    d.year,
+    d.month,
+    d.month_name,
+    ROUND(SUM(f.net_sales), 2) AS monthly_revenue
+FROM Fact_Sales f
+JOIN Dim_Date d
+    ON f.date_key = d.date_key
+GROUP BY d.year, d.month, d.month_name
+ORDER BY d.year, d.month
+--------------
+
++------+-------+------------+-----------------+
+| year | month | month_name | monthly_revenue |
++------+-------+------------+-----------------+
+| 2024 |     1 | January    |     30822849.40 |
+| 2024 |     2 | February   |     29113051.75 |
+| 2024 |     3 | March      |     27521049.35 |
+| 2024 |     4 | April      |     29364157.55 |
+| 2024 |     5 | May        |     30725636.05 |
+| 2024 |     6 | June       |     28619676.00 |
+| 2024 |     7 | July       |     29273166.15 |
+| 2024 |     8 | August     |     31999734.70 |
+| 2024 |     9 | September  |     32699552.10 |
+| 2024 |    10 | October    |     33107628.90 |
+| 2024 |    11 | November   |     32442664.70 |
+| 2024 |    12 | December   |     30354947.95 |
+| 2025 |     1 | January    |     29905604.95 |
+| 2025 |     2 | February   |     30862505.05 |
+| 2025 |     3 | March      |     33183071.65 |
+| 2025 |     4 | April      |     30251717.80 |
+| 2025 |     5 | May        |     29706283.15 |
+| 2025 |     6 | June       |     32852674.30 |
+| 2025 |     7 | July       |     30553280.25 |
+| 2025 |     8 | August     |     32144964.40 |
+| 2025 |     9 | September  |     29357041.50 |
+| 2025 |    10 | October    |     30112716.10 |
+| 2025 |    11 | November   |     33411827.90 |
+| 2025 |    12 | December   |     33013392.80 |
++------+-------+------------+-----------------+
+--------------
+SELECT
+    s.store_id,
+    s.store_name,
+    ROUND(SUM(f.net_sales), 2) AS total_revenue
+FROM Fact_Sales f
+JOIN Dim_Store s
+    ON f.store_key = s.store_key
+GROUP BY s.store_id, s.store_name
+ORDER BY total_revenue DESC, s.store_id
+LIMIT 1
+--------------
+
++----------+----------------+---------------+
+| store_id | store_name     | total_revenue |
++----------+----------------+---------------+
+| S006     | Retail Store 6 |   41755518.50 |
++----------+----------------+---------------+
+--------------
+SELECT
+    p.category,
+    ROUND(SUM(f.net_sales), 2) AS category_revenue
+FROM Fact_Sales f
+JOIN Dim_Product p
+    ON f.product_key = p.product_key
+GROUP BY p.category
+ORDER BY category_revenue DESC
+--------------
+
++---------------+------------------+
+| category      | category_revenue |
++---------------+------------------+
+| Electronics   |     186463456.70 |
+| Clothing      |     162081627.65 |
+| Appliances    |     156386545.75 |
+| Grocery       |     118597235.30 |
+| Furniture     |     113153823.45 |
+| Uncategorized |       4716505.60 |
++---------------+------------------+
+--------------
+SELECT
+    ROUND(
+        SUM(net_sales) /
+        NULLIF(COUNT(DISTINCT transaction_id), 0),
+        2
+    ) AS average_transaction_value
+FROM Fact_Sales
+--------------
+
++---------------------------+
+| average_transaction_value |
++---------------------------+
+|                  74251.30 |
++---------------------------+
+--------------
+SELECT
+    c.customer_id,
+    c.customer_name,
+    c.city,
+    c.state
+FROM Dim_Customer c
+LEFT JOIN Fact_Sales f
+    ON c.customer_key = f.customer_key
+WHERE f.sales_key IS NULL
+ORDER BY c.customer_id
+--------------
+
++-------------+---------------+-----------+-------------+
+| customer_id | customer_name | city      | state       |
++-------------+---------------+-----------+-------------+
+| C0951       | Kiran 951     | Hyderabad | Telangana   |
+| C0952       | Sanjay 952    | Mysuru    | Karnataka   |
+| C0953       | Priya 953     | Chennai   | Tamil Nadu  |
+| C0954       | Divya 954     | Kochi     | Kerala      |
+| C0955       | Sanjay 955    | Pune      | Maharashtra |
+| C0956       | Deepak 956    | Hyderabad | Telangana   |
+| C0957       | Sneha 957     | Pune      | Maharashtra |
+| C0958       | Anita 958     | Kochi     | Kerala      |
+| C0959       | Divya 959     | Mysuru    | Karnataka   |
+| C0960       | Akash 960     | Kochi     | Kerala      |
+| C0961       | Rahul 961     | Mumbai    | Maharashtra |
+| C0962       | Ravi 962      | Chennai   | Tamil Nadu  |
+| C0963       | Sneha 963     | Kochi     | Kerala      |
+| C0964       | Priya 964     | Kochi     | Kerala      |
+| C0965       | Deepak 965    | Mumbai    | Maharashtra |
+| C0966       | Manoj 966     | Mysuru    | Karnataka   |
+| C0967       | Arun 967      | Hyderabad | Telangana   |
+| C0968       | Manoj 968     | Hyderabad | Telangana   |
+| C0969       | Meena 969     | Pune      | Maharashtra |
+| C0970       | Anita 970     | Bengaluru | Karnataka   |
+| C0971       | Ravi 971      | Pune      | Maharashtra |
+| C0972       | Anita 972     | Hyderabad | Telangana   |
+| C0973       | Priya 973     | Kochi     | Kerala      |
+| C0974       | Sneha 974     | Kochi     | Kerala      |
+| C0975       | Rahul 975     | Mysuru    | Karnataka   |
+| C0976       | Sneha 976     | Mysuru    | Karnataka   |
+| C0977       | Akash 977     | Pune      | Maharashtra |
+| C0978       | Rahul 978     | Mumbai    | Maharashtra |
+| C0979       | Vijay 979     | Mysuru    | Karnataka   |
+| C0980       | Sanjay 980    | Chennai   | Tamil Nadu  |
+| C0981       | Sneha 981     | Hyderabad | Telangana   |
+| C0982       | Priya 982     | Hyderabad | Telangana   |
+| C0983       | Arun 983      | Mumbai    | Maharashtra |
+| C0984       | Priya 984     | Mysuru    | Karnataka   |
+| C0985       | Vijay 985     | Mumbai    | Maharashtra |
+| C0986       | Arun 986      | Raichur   | Karnataka   |
+| C0987       | Meena 987     | Mumbai    | Maharashtra |
+| C0988       | Manoj 988     | Raichur   | Karnataka   |
+| C0989       | Akash 989     | Chennai   | Tamil Nadu  |
+| C0990       | Anita 990     | Hyderabad | Telangana   |
+| C0991       | Rahul 991     | Kochi     | Kerala      |
+| C0992       | Divya 992     | Kochi     | Kerala      |
+| C0993       | Ravi 993      | Pune      | Maharashtra |
+| C0994       | Divya 994     | Hyderabad | Telangana   |
+| C0995       | Meena 995     | Chennai   | Tamil Nadu  |
+| C0996       | Meena 996     | Hyderabad | Telangana   |
+| C0997       | Meena 997     | Mumbai    | Maharashtra |
+| C0998       | Ravi 998      | Chennai   | Tamil Nadu  |
+| C0999       | Vijay 999     | Mumbai    | Maharashtra |
+| C1000       | Meena 1000    | Mysuru    | Karnataka   |
++-------------+---------------+-----------+-------------+
+--------------
+SELECT
+    p.product_id,
+    p.product_name,
+    p.category
+FROM Dim_Product p
+LEFT JOIN Fact_Sales f
+    ON p.product_key = f.product_key
+WHERE f.sales_key IS NULL
+ORDER BY p.product_id
+--------------
+
++------------+----------------+-------------+
+| product_id | product_name   | category    |
++------------+----------------+-------------+
+| P0191      | Mobile 191     | Electronics |
+| P0192      | Fan 192        | Appliances  |
+| P0193      | Chair 193      | Furniture   |
+| P0194      | Jeans 194      | Clothing    |
+| P0195      | Milk 195       | Grocery     |
+| P0196      | Headphones 196 | Electronics |
+| P0197      | Jacket 197     | Clothing    |
+| P0198      | Sofa 198       | Furniture   |
+| P0199      | Mobile 199     | Electronics |
+| P0200      | Chair 200      | Furniture   |
++------------+----------------+-------------+
+--------------
+SELECT
+    s.store_id,
+    s.store_name,
+    ROUND(SUM(f.discount), 2) AS total_discount
+FROM Fact_Sales f
+JOIN Dim_Store s
+    ON f.store_key = s.store_key
+GROUP BY s.store_id, s.store_name
+ORDER BY total_discount DESC
+--------------
+
++----------+-----------------+----------------+
+| store_id | store_name      | total_discount |
++----------+-----------------+----------------+
+| S006     | Retail Store 6  |     3509732.50 |
+| S019     | Retail Store 19 |     3352368.40 |
+| S009     | Retail Store 9  |     3129904.50 |
+| S015     | Retail Store 15 |     3075950.20 |
+| S007     | Retail Store 7  |     3067114.55 |
+| S005     | Retail Store 5  |     3054849.50 |
+| S013     | Retail Store 13 |     3029697.05 |
+| S016     | Retail Store 16 |     3020643.70 |
+| S020     | Retail Store 20 |     3006764.95 |
+| S012     | Retail Store 12 |     2996733.50 |
+| S010     | Retail Store 10 |     2966409.55 |
+| S003     | Retail Store 3  |     2965634.35 |
+| S002     | Retail Store 2  |     2943690.10 |
+| S017     | Retail Store 17 |     2820278.10 |
+| S004     | Retail Store 4  |     2814554.80 |
+| S014     | Retail Store 14 |     2806198.05 |
+| S011     | Retail Store 11 |     2746294.10 |
+| S018     | Retail Store 18 |     2728221.45 |
+| S001     | Retail Store 1  |     2713833.00 |
+| S008     | Retail Store 8  |     2709858.20 |
++----------+-----------------+----------------+
+--------------
+SELECT
+    d.year,
+    d.month,
+    d.month_name,
+    ROUND(SUM(f.net_sales), 2) AS monthly_revenue
+FROM Fact_Sales f
+JOIN Dim_Date d
+    ON f.date_key = d.date_key
+GROUP BY d.year, d.month, d.month_name
+ORDER BY monthly_revenue DESC, d.year, d.month
+LIMIT 1
+--------------
+
++------+-------+------------+-----------------+
+| year | month | month_name | monthly_revenue |
++------+-------+------------+-----------------+
+| 2025 |    11 | November   |     33411827.90 |
++------+-------+------------+-----------------+
+--------------
+WITH category_sales AS (
+    SELECT
+        p.category,
+        SUM(f.net_sales) AS category_revenue
+    FROM Fact_Sales f
+    JOIN Dim_Product p
+        ON f.product_key = p.product_key
+    GROUP BY p.category
+)
+SELECT
+    category,
+    ROUND(category_revenue, 2) AS category_revenue,
+    ROUND(
+        category_revenue * 100.0 /
+        NULLIF(SUM(category_revenue) OVER (), 0),
+        2
+    ) AS revenue_percentage
+FROM category_sales
+ORDER BY revenue_percentage DESC
+--------------
+
++---------------+------------------+--------------------+
+| category      | category_revenue | revenue_percentage |
++---------------+------------------+--------------------+
+| Electronics   |     186463456.70 |              25.15 |
+| Clothing      |     162081627.65 |              21.86 |
+| Appliances    |     156386545.75 |              21.09 |
+| Grocery       |     118597235.30 |              16.00 |
+| Furniture     |     113153823.45 |              15.26 |
+| Uncategorized |       4716505.60 |               0.64 |
++---------------+------------------+--------------------+
+--------------
+WITH store_sales AS (
+    SELECT
+        s.store_id,
+        s.store_name,
+        SUM(f.net_sales) AS total_revenue
+    FROM Dim_Store s
+    JOIN Fact_Sales f
+        ON s.store_key = f.store_key
+    GROUP BY s.store_id, s.store_name
+)
+SELECT
+    store_id,
+    store_name,
+    ROUND(total_revenue, 2) AS total_revenue,
+    DENSE_RANK() OVER (
+        ORDER BY total_revenue DESC
+    ) AS store_rank
+FROM store_sales
+ORDER BY store_rank, store_id
+--------------
+
++----------+-----------------+---------------+------------+
+| store_id | store_name      | total_revenue | store_rank |
++----------+-----------------+---------------+------------+
+| S006     | Retail Store 6  |   41755518.50 |          1 |
+| S013     | Retail Store 13 |   40384470.95 |          2 |
+| S016     | Retail Store 16 |   38518127.30 |          3 |
+| S019     | Retail Store 19 |   38474916.60 |          4 |
+| S005     | Retail Store 5  |   38407000.50 |          5 |
+| S003     | Retail Store 3  |   38391393.65 |          6 |
+| S020     | Retail Store 20 |   38073896.05 |          7 |
+| S011     | Retail Store 11 |   37666447.90 |          8 |
+| S010     | Retail Store 10 |   37448286.45 |          9 |
+| S009     | Retail Store 9  |   37279172.50 |         10 |
+| S007     | Retail Store 7  |   37166386.45 |         11 |
+| S015     | Retail Store 15 |   36891703.80 |         12 |
+| S001     | Retail Store 1  |   36014331.00 |         13 |
+| S017     | Retail Store 17 |   35727550.90 |         14 |
+| S002     | Retail Store 2  |   35647801.90 |         15 |
+| S008     | Retail Store 8  |   35566495.80 |         16 |
+| S004     | Retail Store 4  |   35246580.20 |         17 |
+| S014     | Retail Store 14 |   34887689.95 |         18 |
+| S012     | Retail Store 12 |   34495568.50 |         19 |
+| S018     | Retail Store 18 |   33355855.55 |         20 |
++----------+-----------------+---------------+------------+
+--------------
+WITH customer_sales AS (
+    SELECT
+        c.customer_id,
+        c.customer_name,
+        SUM(f.net_sales) AS total_purchase_value
+    FROM Fact_Sales f
+    JOIN Dim_Customer c
+        ON f.customer_key = c.customer_key
+    GROUP BY c.customer_id, c.customer_name
+)
+SELECT
+    customer_id,
+    customer_name,
+    ROUND(total_purchase_value, 2) AS total_purchase_value
+FROM customer_sales
+WHERE total_purchase_value > (
+    SELECT AVG(total_purchase_value)
+    FROM customer_sales
+)
+ORDER BY total_purchase_value DESC, customer_id
+--------------
+
++-------------+---------------+----------------------+
+| customer_id | customer_name | total_purchase_value |
++-------------+---------------+----------------------+
+| C0465       | Sanjay 465    |           1990001.50 |
+| C0714       | Priya 714     |           1972192.95 |
+| C0598       | Anita 598     |           1852430.05 |
+| C0262       | Sneha 262     |           1842193.70 |
+| C0807       | Divya 807     |           1836698.10 |
+| C0184       | Kiran 184     |           1770531.20 |
+| C0164       | Vijay 164     |           1705108.15 |
+| C0195       | Ravi 195      |           1675571.00 |
+| C0946       | Kiran 946     |           1669588.40 |
+| C0334       | Rahul 334     |           1668963.65 |
+| C0055       | Meena 55      |           1667233.05 |
+| C0773       | Deepak 773    |           1662493.45 |
+| C0633       | Manoj 633     |           1641513.45 |
+| C0585       | Akash 585     |           1595700.45 |
+| C0005       | Vijay 5       |           1587424.10 |
+| C0085       | Vijay 85      |           1550374.35 |
+| C0158       | Anita 158     |           1524117.75 |
+| C0809       | Priya 809     |           1521757.40 |
+| C0001       | Pooja 1       |           1521331.20 |
+| C0676       | Priya 676     |           1485307.05 |
+| C0027       | Pooja 27      |           1483934.15 |
+| C0786       | Kiran 786     |           1470578.40 |
+| C0860       | Ravi 860      |           1469430.35 |
+| C0191       | Sneha 191     |           1465636.35 |
+| C0002       | Manoj 2       |           1464296.85 |
+| C0486       | Anita 486     |           1464049.45 |
+| C0408       | Manoj 408     |           1461552.50 |
+| C0221       | Meena 221     |           1459871.00 |
+| C0193       | Pooja 193     |           1457761.00 |
+| C0909       | Rahul 909     |           1456978.40 |
+| C0124       | Priya 124     |           1454306.15 |
+| C0365       | Sneha 365     |           1449554.60 |
+| C0123       | Anita 123     |           1447519.40 |
+| C0590       | Sneha 590     |           1426972.10 |
+| C0631       | Rahul 631     |           1393780.25 |
+| C0253       | Arun 253      |           1381010.55 |
+| C0895       | Kiran 895     |           1378629.60 |
+| C0942       | Anita 942     |           1374270.45 |
+| C0214       | Meena 214     |           1369409.30 |
+| C0086       | Kiran 86      |           1368466.70 |
+| C0748       | Priya 748     |           1357542.55 |
+| C0819       | Ravi 819      |           1351609.60 |
+| C0825       | Pooja 825     |           1344739.90 |
+| C0316       | Manoj 316     |           1342672.20 |
+| C0674       | Kiran 674     |           1341031.65 |
+| C0301       | Vijay 301     |           1340465.05 |
+| C0571       | Deepak 571    |           1337071.35 |
+| C0781       | Divya 781     |           1328725.55 |
+| C0249       | Pooja 249     |           1325439.60 |
+| C0320       | Rahul 320     |           1325429.40 |
+| C0274       | Kiran 274     |           1323474.85 |
+| C0146       | Deepak 146    |           1322968.05 |
+| C0493       | Sanjay 493    |           1319329.90 |
+| C0553       | Sanjay 553    |           1317713.65 |
+| C0416       | Manoj 416     |           1317566.60 |
+| C0315       | Anita 315     |           1315999.90 |
+| C0350       | Arun 350      |           1315819.15 |
+| C0139       | Kiran 139     |           1308841.70 |
+| C0627       | Arun 627      |           1306982.65 |
+| C0472       | Pooja 472     |           1306623.65 |
+| C0886       | Vijay 886     |           1301177.65 |
+| C0116       | Arun 116      |           1299022.25 |
+| C0576       | Meena 576     |           1296253.30 |
+| C0880       | Meena 880     |           1293839.15 |
+| C0696       | Priya 696     |           1293826.45 |
+| C0168       | Vijay 168     |           1292706.00 |
+| C0061       | Manoj 61      |           1287553.25 |
+| C0536       | Meena 536     |           1286554.85 |
+| C0789       | Rahul 789     |           1282091.20 |
+| C0144       | Sanjay 144    |           1280547.70 |
+| C0218       | Pooja 218     |           1278428.95 |
+| C0705       | Pooja 705     |           1277786.80 |
+| C0899       | Manoj 899     |           1267031.25 |
+| C0278       | Arun 278      |           1261018.50 |
+| C0626       | Pooja 626     |           1260509.75 |
+| C0008       | Kiran 8       |           1259864.25 |
+| C0844       | Manoj 844     |           1255520.60 |
+| C0794       | Pooja 794     |           1251446.90 |
+| C0712       | Deepak 712    |           1242796.90 |
+| C0887       | Sneha 887     |           1239421.35 |
+| C0285       | Rahul 285     |           1238962.85 |
+| C0634       | Priya 634     |           1236996.40 |
+| C0888       | Kiran 888     |           1235355.05 |
+| C0324       | Ravi 324      |           1234207.10 |
+| C0228       | Kiran 228     |           1228336.15 |
+| C0360       | Manoj 360     |           1226689.30 |
+| C0015       | Arun 15       |           1224034.85 |
+| C0468       | Pooja 468     |           1222700.20 |
+| C0148       | Divya 148     |           1217566.85 |
+| C0251       | Vijay 251     |           1213836.95 |
+| C0344       | Sanjay 344    |           1211803.80 |
+| C0333       | Divya 333     |           1211751.35 |
+| C0038       | Manoj 38      |           1209772.90 |
+| C0784       | Sanjay 784    |           1208173.40 |
+| C0903       | Arun 903      |           1207114.85 |
+| C0031       | Divya 31      |           1201333.25 |
+| C0717       | Divya 717     |           1200344.25 |
+| C0132       | Sneha 132     |           1196775.80 |
+| C0683       | Deepak 683    |           1187419.80 |
+| C0632       | Meena 632     |           1186544.50 |
+| C0684       | Deepak 684    |           1183254.40 |
+| C0426       | Pooja 426     |           1182334.10 |
+| C0548       | Ravi 548      |           1180807.85 |
+| C0678       | Meena 678     |           1179402.45 |
+| C0615       | Deepak 615    |           1174968.05 |
+| C0877       | Pooja 877     |           1173198.95 |
+| C0047       | Manoj 47      |           1169867.85 |
+| C0107       | Akash 107     |           1167938.15 |
+| C0295       | Akash 295     |           1166625.80 |
+| C0534       | Anita 534     |           1163779.05 |
+| C0949       | Akash 949     |           1163481.90 |
+| C0296       | Manoj 296     |           1161848.05 |
+| C0524       | Divya 524     |           1160913.25 |
+| C0150       | Meena 150     |           1159916.85 |
+| C0719       | Sneha 719     |           1159601.15 |
+| C0338       | Ravi 338      |           1157000.15 |
+| C0616       | Anita 616     |           1148730.55 |
+| C0713       | Ravi 713      |           1144754.10 |
+| C0216       | Akash 216     |           1144471.65 |
+| C0167       | Sneha 167     |           1143937.80 |
+| C0929       | Arun 929      |           1141917.35 |
+| C0671       | Anita 671     |           1140280.90 |
+| C0620       | Akash 620     |           1136337.00 |
+| C0640       | Rahul 640     |           1135643.05 |
+| C0378       | Rahul 378     |           1131533.30 |
+| C0601       | Sneha 601     |           1127549.60 |
+| C0044       | Vijay 44      |           1127509.90 |
+| C0866       | Akash 866     |           1127002.00 |
+| C0722       | Priya 722     |           1124710.85 |
+| C0348       | Priya 348     |           1122326.30 |
+| C0224       | Divya 224     |           1121963.85 |
+| C0045       | Vijay 45      |           1118481.35 |
+| C0280       | Rahul 280     |           1115881.65 |
+| C0180       | Sneha 180     |           1111991.15 |
+| C0656       | Akash 656     |           1110632.35 |
+| C0492       | Deepak 492    |           1105148.30 |
+| C0555       | Priya 555     |           1102968.75 |
+| C0591       | Divya 591     |           1101367.65 |
+| C0923       | Manoj 923     |           1099906.20 |
+| C0779       | Sanjay 779    |           1099396.75 |
+| C0874       | Sneha 874     |           1094961.70 |
+| C0753       | Meena 753     |           1094594.45 |
+| C0138       | Meena 138     |           1094398.05 |
+| C0919       | Sanjay 919    |           1092748.50 |
+| C0618       | Sneha 618     |           1092472.15 |
+| C0290       | Kiran 290     |           1087180.45 |
+| C0453       | Akash 453     |           1087070.65 |
+| C0090       | Ravi 90       |           1086177.65 |
+| C0831       | Pooja 831     |           1085660.75 |
+| C0462       | Ravi 462      |           1084682.40 |
+| C0203       | Manoj 203     |           1083778.90 |
+| C0664       | Priya 664     |           1083719.85 |
+| C0300       | Anita 300     |           1081181.45 |
+| C0804       | Akash 804     |           1081120.65 |
+| C0602       | Vijay 602     |           1080984.25 |
+| C0007       | Sneha 7       |           1080723.80 |
+| C0343       | Anita 343     |           1079191.00 |
+| C0155       | Divya 155     |           1077014.25 |
+| C0088       | Vijay 88      |           1073370.15 |
+| C0518       | Ravi 518      |           1070395.70 |
+| C0265       | Arun 265      |           1068057.00 |
+| C0381       | Sneha 381     |           1067333.25 |
+| C0311       | Manoj 311     |           1063739.95 |
+| C0661       | Priya 661     |           1063724.95 |
+| C0275       | Manoj 275     |           1063676.65 |
+| C0783       | Manoj 783     |           1061265.95 |
+| C0847       | Rahul 847     |           1060805.95 |
+| C0279       | Priya 279     |           1060260.60 |
+| C0066       | Sanjay 66     |           1059542.45 |
+| C0772       | Meena 772     |           1057881.95 |
+| C0578       | Anita 578     |           1055988.80 |
+| C0802       | Priya 802     |           1055094.65 |
+| C0026       | Pooja 26      |           1055019.35 |
+| C0093       | Vijay 93      |           1052038.85 |
+| C0133       | Rahul 133     |           1050689.35 |
+| C0941       | Pooja 941     |           1047754.95 |
+| C0270       | Manoj 270     |           1047289.45 |
+| C0776       | Arun 776      |           1046007.55 |
+| C0762       | Divya 762     |           1041946.05 |
+| C0025       | Pooja 25      |           1041738.35 |
+| C0660       | Priya 660     |           1041226.70 |
+| C0673       | Akash 673     |           1037062.30 |
+| C0302       | Ravi 302      |           1036650.35 |
+| C0004       | Pooja 4       |           1035811.65 |
+| C0244       | Pooja 244     |           1035805.95 |
+| C0873       | Arun 873      |           1035429.35 |
+| C0882       | Priya 882     |           1031206.95 |
+| C0104       | Anita 104     |           1028168.65 |
+| C0161       | Sanjay 161    |           1026281.65 |
+| C0256       | Rahul 256     |           1026022.80 |
+| C0136       | Sneha 136     |           1025219.30 |
+| C0749       | Sneha 749     |           1023598.65 |
+| C0407       | Anita 407     |           1022704.65 |
+| C0329       | Rahul 329     |           1021020.50 |
+| C0151       | Kiran 151     |           1020293.60 |
+| C0907       | Meena 907     |           1019497.70 |
+| C0871       | Divya 871     |           1017539.45 |
+| C0721       | Arun 721      |           1016634.75 |
+| C0463       | Pooja 463     |           1015608.40 |
+| C0397       | Rahul 397     |           1013485.75 |
+| C0574       | Meena 574     |           1013107.15 |
+| C0679       | Sneha 679     |           1013088.55 |
+| C0706       | Rahul 706     |           1011859.50 |
+| C0573       | Pooja 573     |           1011379.55 |
+| C0384       | Divya 384     |           1010875.20 |
+| C0199       | Ravi 199      |           1009736.95 |
+| C0370       | Anita 370     |           1007739.45 |
+| C0670       | Ravi 670      |           1006633.90 |
+| C0182       | Arun 182      |           1006531.65 |
+| C0162       | Rahul 162     |           1006357.30 |
+| C0791       | Vijay 791     |           1005531.10 |
+| C0091       | Pooja 91      |           1002774.95 |
+| C0911       | Priya 911     |           1002607.40 |
+| C0454       | Priya 454     |           1001753.25 |
+| C0082       | Vijay 82      |           1000342.15 |
+| C0605       | Meena 605     |            999030.10 |
+| C0223       | Arun 223      |            997039.20 |
+| C0186       | Vijay 186     |            996423.05 |
+| C0889       | Meena 889     |            996262.05 |
+| C0921       | Rahul 921     |            996114.95 |
+| C0945       | Sanjay 945    |            995855.10 |
+| C0153       | Arun 153      |            995535.80 |
+| C0514       | Rahul 514     |            994380.90 |
+| C0878       | Ravi 878      |            993731.05 |
+| C0322       | Priya 322     |            992505.60 |
+| C0446       | Divya 446     |            992176.05 |
+| C0675       | Divya 675     |            992005.35 |
+| C0792       | Anita 792     |            986891.20 |
+| C0896       | Sanjay 896    |            986404.65 |
+| C0042       | Divya 42      |            983715.05 |
+| C0400       | Deepak 400    |            982524.15 |
+| C0396       | Meena 396     |            982252.10 |
+| C0875       | Arun 875      |            981403.50 |
+| C0690       | Divya 690     |            977186.40 |
+| C0637       | Deepak 637    |            975462.85 |
+| C0852       | Divya 852     |            973712.10 |
+| C0242       | Sneha 242     |            973354.65 |
+| C0205       | Meena 205     |            973316.70 |
+| C0488       | Divya 488     |            972424.25 |
+| C0445       | Priya 445     |            971662.30 |
+| C0388       | Arun 388      |            970190.90 |
+| C0928       | Rahul 928     |            969752.95 |
+| C0428       | Arun 428      |            969082.40 |
+| C0048       | Sanjay 48     |            966373.80 |
+| C0944       | Divya 944     |            966278.65 |
+| C0916       | Manoj 916     |            964935.55 |
+| C0142       | Manoj 142     |            962235.70 |
+| C0106       | Anita 106     |            956919.25 |
+| C0175       | Arun 175      |            956445.15 |
+| C0863       | Deepak 863    |            956240.15 |
+| C0515       | Arun 515      |            954777.20 |
+| C0638       | Meena 638     |            953525.30 |
+| C0614       | Kiran 614     |            952189.75 |
+| C0128       | Anita 128     |            951783.70 |
+| C0226       | Kiran 226     |            951094.80 |
+| C0778       | Ravi 778      |            949762.80 |
+| C0020       | Pooja 20      |            948071.55 |
+| C0650       | Arun 650      |            946432.75 |
+| C0617       | Sneha 617     |            945201.85 |
+| C0649       | Vijay 649     |            945086.00 |
+| C0188       | Priya 188     |            944379.00 |
+| C0853       | Anita 853     |            941030.30 |
+| C0389       | Sanjay 389    |            940208.00 |
+| C0063       | Pooja 63      |            939096.35 |
+| C0357       | Manoj 357     |            938662.85 |
+| C0544       | Anita 544     |            936403.00 |
+| C0210       | Divya 210     |            935764.35 |
+| C0940       | Sneha 940     |            935414.25 |
+| C0323       | Divya 323     |            933664.70 |
+| C0584       | Pooja 584     |            933396.60 |
+| C0303       | Kiran 303     |            933359.40 |
+| C0145       | Priya 145     |            933254.70 |
+| C0077       | Sneha 77      |            932722.30 |
+| C0118       | Meena 118     |            932511.10 |
+| C0036       | Sanjay 36     |            932288.10 |
+| C0325       | Meena 325     |            931509.85 |
+| C0371       | Divya 371     |            931460.40 |
+| C0861       | Arun 861      |            930492.30 |
+| C0160       | Akash 160     |            930266.65 |
+| C0209       | Meena 209     |            929963.20 |
+| C0622       | Pooja 622     |            927467.50 |
+| C0352       | Arun 352      |            926512.00 |
+| C0403       | Arun 403      |            925934.45 |
+| C0733       | Rahul 733     |            925519.95 |
+| C0936       | Akash 936     |            922191.00 |
+| C0554       | Akash 554     |            921526.60 |
+| C0267       | Pooja 267     |            921451.75 |
+| C0456       | Anita 456     |            920392.50 |
+| C0282       | Divya 282     |            919948.70 |
+| C0137       | Priya 137     |            919576.05 |
+| C0103       | Sneha 103     |            919290.40 |
+| C0556       | Anita 556     |            918743.40 |
+| C0331       | Anita 331     |            917881.50 |
+| C0947       | Rahul 947     |            916472.85 |
+| C0431       | Meena 431     |            916393.65 |
+| C0313       | Manoj 313     |            915096.70 |
+| C0910       | Sanjay 910    |            914678.70 |
+| C0050       | Vijay 50      |            914460.95 |
+| C0235       | Rahul 235     |            913971.15 |
+| C0461       | Pooja 461     |            913920.35 |
+| C0657       | Pooja 657     |            912792.00 |
+| C0663       | Vijay 663     |            910466.00 |
+| C0176       | Deepak 176    |            909505.40 |
+| C0763       | Akash 763     |            908444.05 |
+| C0062       | Deepak 62     |            907612.90 |
+| C0850       | Manoj 850     |            905910.45 |
+| C0935       | Meena 935     |            904227.45 |
+| C0110       | Kiran 110     |            904176.10 |
+| C0425       | Divya 425     |            902200.50 |
+| C0939       | Vijay 939     |            902084.45 |
+| C0870       | Sneha 870     |            899301.65 |
+| C0394       | Vijay 394     |            898341.95 |
+| C0314       | Sneha 314     |            897971.20 |
+| C0212       | Kiran 212     |            895586.50 |
+| C0743       | Anita 743     |            895196.35 |
+| C0575       | Arun 575      |            894405.85 |
+| C0130       | Deepak 130    |            892425.55 |
+| C0028       | Manoj 28      |            892348.55 |
+| C0436       | Ravi 436      |            890018.40 |
+| C0069       | Kiran 69      |            889821.35 |
+| C0081       | Pooja 81      |            889125.90 |
+| C0059       | Kiran 59      |            888697.35 |
+| C0557       | Sneha 557     |            888289.70 |
+| C0449       | Rahul 449     |            887781.85 |
+| C0509       | Anita 509     |            887781.15 |
+| C0527       | Vijay 527     |            887449.80 |
+| C0046       | Arun 46       |            886861.10 |
+| C0489       | Divya 489     |            886355.75 |
+| C0129       | Rahul 129     |            885398.05 |
+| C0569       | Akash 569     |            883878.05 |
+| C0737       | Manoj 737     |            882125.20 |
+| C0222       | Meena 222     |            880353.15 |
+| C0582       | Priya 582     |            879526.60 |
+| C0830       | Deepak 830    |            879188.15 |
+| C0546       | Akash 546     |            877853.55 |
+| C0924       | Kiran 924     |            877774.85 |
+| C0387       | Ravi 387      |            877458.70 |
+| C0485       | Arun 485      |            877021.45 |
+| C0215       | Divya 215     |            874967.05 |
+| C0504       | Priya 504     |            874455.30 |
+| C0506       | Ravi 506      |            874019.90 |
+| C0411       | Sneha 411     |            873821.05 |
+| C0289       | Priya 289     |            872836.85 |
+| C0561       | Vijay 561     |            872576.40 |
+| C0624       | Sneha 624     |            871086.45 |
+| C0014       | Meena 14      |            870501.95 |
+| C0268       | Sneha 268     |            869960.10 |
+| C0037       | Arun 37       |            869399.70 |
+| C0149       | Kiran 149     |            868058.55 |
+| C0694       | Vijay 694     |            865293.90 |
+| C0908       | Akash 908     |            864259.05 |
+| C0612       | Deepak 612    |            863740.60 |
+| C0181       | Divya 181     |            859678.45 |
+| C0308       | Priya 308     |            857403.85 |
+| C0739       | Rahul 739     |            857282.70 |
+| C0273       | Anita 273     |            855702.05 |
+| C0192       | Ravi 192      |            855365.00 |
+| C0658       | Pooja 658     |            854811.45 |
+| C0931       | Anita 931     |            854540.55 |
+| C0349       | Sanjay 349    |            853469.35 |
+| C0547       | Sneha 547     |            852523.50 |
+| C0464       | Manoj 464     |            852208.50 |
+| C0427       | Priya 427     |            852068.35 |
+| C0259       | Arun 259      |            850716.10 |
+| C0890       | Divya 890     |            849978.85 |
+| C0363       | Akash 363     |            848446.30 |
+| C0747       | Rahul 747     |            847531.05 |
+| C0398       | Rahul 398     |            846833.20 |
+| C0592       | Priya 592     |            844099.50 |
+| C0321       | Sneha 321     |            843177.55 |
+| C0094       | Kiran 94      |            841642.70 |
+| C0057       | Meena 57      |            841633.35 |
+| C0765       | Vijay 765     |            840164.75 |
+| C0183       | Priya 183     |            837038.30 |
+| C0891       | Sneha 891     |            836970.60 |
+| C0052       | Deepak 52     |            836514.90 |
+| C0858       | Ravi 858      |            835213.00 |
+| C0603       | Kiran 603     |            833110.60 |
+| C0914       | Sneha 914     |            829966.55 |
+| C0393       | Ravi 393      |            829922.20 |
+| C0505       | Rahul 505     |            829010.85 |
+| C0373       | Rahul 373     |            828645.05 |
+| C0720       | Kiran 720     |            828234.85 |
+| C0808       | Kiran 808     |            827718.75 |
+| C0432       | Manoj 432     |            826586.90 |
+| C0172       | Manoj 172     |            826434.95 |
+| C0750       | Akash 750     |            823219.15 |
+| C0092       | Sanjay 92     |            821180.95 |
+| C0801       | Divya 801     |            820458.75 |
+| C0109       | Akash 109     |            819899.85 |
+| C0277       | Kiran 277     |            819760.40 |
+| C0084       | Pooja 84      |            819209.35 |
+| C0415       | Deepak 415    |            818969.50 |
+| C0319       | Divya 319     |            818330.95 |
+| C0230       | Ravi 230      |            816520.30 |
+| C0185       | Divya 185     |            816516.15 |
+| C0938       | Divya 938     |            815999.95 |
+| C0654       | Manoj 654     |            814952.00 |
+| C0795       | Pooja 795     |            813443.15 |
+| C0563       | Pooja 563     |            811086.15 |
+| C0823       | Arun 823      |            810652.15 |
+| C0429       | Anita 429     |            810141.25 |
+| C0497       | Akash 497     |            809867.60 |
+| C0746       | Akash 746     |            809678.85 |
+| C0437       | Divya 437     |            809536.50 |
+| C0419       | Anita 419     |            809396.85 |
+| C0442       | Pooja 442     |            808792.00 |
+| C0812       | Akash 812     |            808661.20 |
+| C0715       | Ravi 715      |            808172.50 |
+| C0595       | Divya 595     |            808158.95 |
+| C0932       | Priya 932     |            807777.35 |
+| C0628       | Deepak 628    |            807736.30 |
+| C0095       | Priya 95      |            806164.65 |
+| C0382       | Pooja 382     |            806029.90 |
+| C0764       | Rahul 764     |            805078.60 |
+| C0905       | Anita 905     |            804037.45 |
+| C0766       | Manoj 766     |            802271.40 |
+| C0745       | Meena 745     |            801186.75 |
+| C0255       | Akash 255     |            798002.00 |
+| C0665       | Meena 665     |            797856.80 |
+| C0141       | Sanjay 141    |            797148.75 |
+| C0520       | Manoj 520     |            796389.35 |
+| C0438       | Pooja 438     |            796195.70 |
+| C0641       | Meena 641     |            794788.95 |
+| C0260       | Rahul 260     |            793875.30 |
+| C0006       | Anita 6       |            792117.70 |
+| C0752       | Vijay 752     |            791628.55 |
+| C0016       | Sneha 16      |            790929.95 |
+| C0197       | Divya 197     |            790182.00 |
+| C0201       | Meena 201     |            789692.15 |
+| C0503       | Akash 503     |            789086.60 |
+| C0448       | Deepak 448    |            788500.50 |
+| C0800       | Vijay 800     |            787134.90 |
+| C0475       | Vijay 475     |            786443.25 |
+| C0707       | Rahul 707     |            784973.15 |
+| C0252       | Divya 252     |            784550.40 |
+| C0814       | Sneha 814     |            782333.05 |
++-------------+---------------+----------------------+
