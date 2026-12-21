@@ -212,6 +212,22 @@ Latest verified result: **`22 passed in 2.17s`**.
 
 ---
 
+## Dashboard 
+
+### Business Objective
+
+Develop an interactive Power BI dashboard using the MySQL data warehouse to analyze retail sales performance and support business decision-making.
+
+### Dashboard Screenshots
+
+#### Screenshot 1 – Retail Sales Overview Dashboard
+
+![Retail Sales Overview Dashboard](screenshots/Dashboard1.png)
+
+#### Screenshot 2 – Detailed Sales Analysis Dashboard
+
+![Detailed Sales Analysis Dashboard](screenshots/Dashboard2.png)
+
 ## Report Locations
 
 - **Cleaning Workbook (5 sheets):** [`documentation/data_cleaning_report.xlsx`](documentation/data_cleaning_report.xlsx) (`Cleaning Summary`, `Rejection Reason Breakdown`, `Transformation Rules`, `Validation Checks`, `Dataset Record Counts`)
