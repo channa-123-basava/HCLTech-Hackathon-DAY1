@@ -18,7 +18,8 @@ End-to-end Retail Sales Data Profiling, Python ETL Cleaning, Star Schema Design,
 10. [Database Loading](#database-loading)
 11. [Testing](#testing)
 12. [Validation](#validation)
-13. [Report Locations](#report-locations)
+13. [Dashboard](#Dashboard)
+14. [Report Locations](#report-locations)
 
 ---
 
