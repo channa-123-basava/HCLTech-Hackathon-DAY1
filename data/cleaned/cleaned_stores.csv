@@ -1,0 +1,21 @@
+store_id,store_name,city,state,store_manager
+S001,Retail Store 1,Chennai,Tamil Nadu,Pooja
+S002,Retail Store 2,Bengaluru,Karnataka,Vijay
+S003,Retail Store 3,Pune,Maharashtra,Ravi
+S004,Retail Store 4,Raichur,Karnataka,Meena
+S005,Retail Store 5,Pune,Maharashtra,Vijay
+S006,Retail Store 6,Mumbai,Maharashtra,Priya
+S007,Retail Store 7,Bengaluru,Karnataka,Meena
+S008,Retail Store 8,Chennai,Tamil Nadu,Rahul
+S009,Retail Store 9,Mumbai,Maharashtra,Unknown
+S010,Retail Store 10,Raichur,Karnataka,Sneha
+S011,Retail Store 11,Pune,Maharashtra,Deepak
+S012,Retail Store 12,Chennai,Tamil Nadu,Priya
+S013,Retail Store 13,Mysuru,Karnataka,Kiran
+S014,Retail Store 14,Chennai,Tamil Nadu,Arun
+S015,Retail Store 15,Bengaluru,Karnataka,Deepak
+S016,Retail Store 16,Chennai,Tamil Nadu,Akash
+S017,Retail Store 17,Kochi,Kerala,Meena
+S018,Retail Store 18,Hyderabad,Telangana,Priya
+S019,Retail Store 19,Chennai,Tamil Nadu,Akash
+S020,Retail Store 20,Pune,Maharashtra,Deepak

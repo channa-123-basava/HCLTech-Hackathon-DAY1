@@ -1,0 +1,3 @@
+product_id,product_name,category,unit_price,supplier_name,rejection_reason
+P0006,Table 6,Furniture,-500,Supplier_15,Invalid price or missing/duplicate product ID
+P0021,Headphones 21,Electronics,0,Supplier_12,Invalid price or missing/duplicate product ID
