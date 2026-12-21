@@ -1,0 +1,169 @@
+{
+  "generated_at_utc": "2026-12-21T11:09:51.675248+00:00",
+  "datasets": {
+    "customers": {
+      "original_records": 1000,
+      "cleaned_records": 998,
+      "rejected_records": 2,
+      "retention_rate_pct": 99.8,
+      "notes": "2 retained with NULL email; 2 city-state reconciled"
+    },
+    "products": {
+      "original_records": 200,
+      "cleaned_records": 198,
+      "rejected_records": 2,
+      "retention_rate_pct": 99.0,
+      "notes": "Missing names/categories imputed; non-positive prices rejected"
+    },
+    "stores": {
+      "original_records": 20,
+      "cleaned_records": 20,
+      "rejected_records": 0,
+      "retention_rate_pct": 100.0,
+      "notes": "Missing managers imputed; mismatches detected=0"
+    },
+    "sales": {
+      "original_records": 10000,
+      "cleaned_records": 9986,
+      "rejected_records": 14,
+      "retention_rate_pct": 99.86,
+      "notes": "Fact_Sales grain (transaction_id, product_id); imputed discount=0.00 on 1 row(s) [T00111]"
+    }
+  },
+  "sales_business_rules": {
+    "missing_discount_policy": "Imputed 0.00 only when all other transaction fields are valid",
+    "imputed_discounts_count": 1,
+    "imputed_discount_transactions": [
+      "T00111"
+    ],
+    "historical_price_differences_count": 0,
+    "suspicious_price_differences_count": 0,
+    "historical_price_differences": [],
+    "total_gross_sales": "800930351.00",
+    "total_discount": "59458730.55",
+    "total_net_sales": "741471620.45"
+  },
+  "customer_email_audit": {
+    "total_audited": 2,
+    "invalid_email_format_count": 1,
+    "missing_email_count": 1,
+    "retained_with_null_email": 2
+  },
+  "duplicate_audit_count": 4,
+  "validation_checks": [
+    {
+      "Check Name": "Record count conservation",
+      "Dataset": "customers",
+      "Status": "PASS",
+      "Details": "Original (1000) == Cleaned (998) + Rejected (2)"
+    },
+    {
+      "Check Name": "Record count conservation",
+      "Dataset": "products",
+      "Status": "PASS",
+      "Details": "Original (200) == Cleaned (198) + Rejected (2)"
+    },
+    {
+      "Check Name": "Record count conservation",
+      "Dataset": "stores",
+      "Status": "PASS",
+      "Details": "Original (20) == Cleaned (20) + Rejected (0)"
+    },
+    {
+      "Check Name": "Record count conservation",
+      "Dataset": "sales",
+      "Status": "PASS",
+      "Details": "Original (10000) == Cleaned (9986) + Rejected (14)"
+    },
+    {
+      "Check Name": "Primary key uniqueness",
+      "Dataset": "customers",
+      "Status": "PASS",
+      "Details": "998 unique customer_id values"
+    },
+    {
+      "Check Name": "Ascending customer_id sort order",
+      "Dataset": "customers",
+      "Status": "PASS",
+      "Details": "customer_id sorted in ascending order after deduplication"
+    },
+    {
+      "Check Name": "Registration date validity",
+      "Dataset": "customers",
+      "Status": "PASS",
+      "Details": "All cleaned customers have valid YYYY-MM-DD registration_date"
+    },
+    {
+      "Check Name": "City-state mapping consistency",
+      "Dataset": "customers",
+      "Status": "PASS",
+      "Details": "All known customer cities match canonical states"
+    },
+    {
+      "Check Name": "Email audit consistency",
+      "Dataset": "customers",
+      "Status": "PASS",
+      "Details": "NULL emails in cleaned_customers (2) match audit log (2)"
+    },
+    {
+      "Check Name": "Primary key uniqueness",
+      "Dataset": "products",
+      "Status": "PASS",
+      "Details": "198 unique product_id values"
+    },
+    {
+      "Check Name": "Positive product unit_price",
+      "Dataset": "products",
+      "Status": "PASS",
+      "Details": "All cleaned products have unit_price > 0"
+    },
+    {
+      "Check Name": "Primary key uniqueness",
+      "Dataset": "stores",
+      "Status": "PASS",
+      "Details": "20 unique store_id values"
+    },
+    {
+      "Check Name": "City-state mapping consistency",
+      "Dataset": "stores",
+      "Status": "PASS",
+      "Details": "All known store cities match canonical states"
+    },
+    {
+      "Check Name": "Fact_Sales grain uniqueness",
+      "Dataset": "sales",
+      "Status": "PASS",
+      "Details": "Unique (transaction_id, product_id) across all cleaned sales lines"
+    },
+    {
+      "Check Name": "Positive quantity and unit_price",
+      "Dataset": "sales",
+      "Status": "PASS",
+      "Details": "All sales rows have integer quantity > 0 and unit_price > 0"
+    },
+    {
+      "Check Name": "Valid discount, gross_sales, and net_sales",
+      "Dataset": "sales",
+      "Status": "PASS",
+      "Details": "All sales rows satisfy 0 <= discount <= gross_sales and net_sales >= 0"
+    },
+    {
+      "Check Name": "Missing discount imputation indicator",
+      "Dataset": "sales",
+      "Status": "PASS",
+      "Details": "Imputed discount=0.00 for 1 row(s): T00111"
+    },
+    {
+      "Check Name": "Historical price preservation check",
+      "Dataset": "sales",
+      "Status": "PASS",
+      "Details": "Preserved historical sales unit_price; variances vs master=0 (suspicious=0)"
+    },
+    {
+      "Check Name": "Referential integrity",
+      "Dataset": "sales",
+      "Status": "PASS",
+      "Details": "All customer_id, product_id, and store_id keys exist in cleaned master tables"
+    }
+  ]
+}

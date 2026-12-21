@@ -1,0 +1,3 @@
+customer_id,customer_name,original_email,cleaned_email,email_issue,record_status,city,state,registration_date
+C0031,Divya 31,invalid-email,,Invalid Email Format,Retained with NULL email,Bengaluru,Karnataka,2022-08-23
+C0071,Sneha 71,,,Missing Email,Retained with NULL email,Chennai,Tamil Nadu,2023-08-26
