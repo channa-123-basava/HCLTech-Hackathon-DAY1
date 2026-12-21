@@ -1,0 +1,16 @@
+transaction_id,customer_id,product_id,store_id,transaction_date,quantity,unit_price,discount,payment_mode,rejection_reason
+T00011,C0145,P0166,S011,2025-08-02,-5,49114,7367.1,UPI,Invalid quantity
+T00021,C0714,P0087,S018,2024-07-29,0,30219,9065.7,Credit Card,Invalid quantity
+T00031,C0488,P0140,S010,2025-12-04,4,-100,1030.0,UPI,Invalid unit price
+T00041,C0051,P0011,S016,2025-02-09,3,0,6549.15,Credit Card,Invalid unit price
+T00051,C0396,P0179,S002,2024-04-02,3,14191,-200.0,Cash,Invalid discount
+T00061,C0672,P0172,S016,2024-11-23,2,17922,999999.0,Credit Card,Invalid discount
+T00071,,P0083,S006,2024-07-03,1,32521,4878.15,Credit Card,Invalid customer ID
+T00081,C0898,P9999,S009,2025-01-10,1,49404,7410.6,UPI,Invalid product ID
+T00091,C0468,P0188,S999,2024-04-13,3,17062,2559.3,Credit Card,Invalid store ID
+T00101,C0722,P0069,S017,2025-11-01,,39215,0.0,Cash,Invalid quantity
+T00111,C0734,P0060,S012,2025-04-10,3,24142,,Debit Card,Invalid discount
+T00121,C0423,P0078,S020,31-02-2025,2,33891,3389.1,Credit Card,Invalid transaction date
+T00151,C0657,P0175,S020,2024-05-01,invalid,20680,0.0,UPI,Invalid quantity
+T00001,C0721,P0181,S012,2025-01-02,5,33750,0.0,Cash,Duplicate transaction line
+T00002,C0180,P0147,S016,2024-07-11,4,2417,966.8,UPI,Duplicate transaction line
