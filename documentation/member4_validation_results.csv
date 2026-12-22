@@ -1,0 +1,24 @@
+validation,issue_count,status
+customers count mismatch,0,PASS
+products count mismatch,0,PASS
+stores count mismatch,0,PASS
+sales count mismatch,0,PASS
+Duplicate customer IDs,0,PASS
+Duplicate product IDs,0,PASS
+Duplicate store IDs,0,PASS
+Duplicate sales rows,0,PASS
+Repeated transaction IDs (review grain),0,PASS
+Customers missing values,2,FAIL
+Products missing values,0,PASS
+Stores missing values,0,PASS
+Sales missing values,0,PASS
+Invalid customer references,0,PASS
+Invalid product references,0,PASS
+Invalid store references,0,PASS
+Invalid quantities,0,PASS
+Invalid unit prices,0,PASS
+Negative discounts,0,PASS
+Discount exceeds gross sales,0,PASS
+Negative net sales,0,PASS
+Incorrect net sales calculations,0,PASS
+Invalid transaction dates,0,PASS

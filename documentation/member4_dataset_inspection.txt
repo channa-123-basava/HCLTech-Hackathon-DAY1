@@ -1,0 +1,162 @@
+======================================================================
+HCLTECH HACKATHON - DAY 01
+MEMBER 4 - DATASET INSPECTION
+======================================================================
+
+======================================================================
+RAW DATASETS
+======================================================================
+
+File: customers.csv
+Total Records: 1000
+Total Columns: 6
+Columns: ['customer_id', 'customer_name', 'email', 'city', 'state', 'registration_date']
+Missing Values: 2
+Duplicate Rows: 1
+
+File: products.csv
+Total Records: 200
+Total Columns: 5
+Columns: ['product_id', 'product_name', 'category', 'unit_price', 'supplier_name']
+Missing Values: 2
+Duplicate Rows: 0
+
+File: sales.csv
+Total Records: 10000
+Total Columns: 9
+Columns: ['transaction_id', 'customer_id', 'product_id', 'store_id', 'transaction_date', 'quantity', 'unit_price', 'discount', 'payment_mode']
+Missing Values: 3
+Duplicate Rows: 2
+
+File: stores.csv
+Total Records: 20
+Total Columns: 5
+Columns: ['store_id', 'store_name', 'city', 'state', 'store_manager']
+Missing Values: 1
+Duplicate Rows: 0
+
+======================================================================
+CLEANED DATASETS
+======================================================================
+
+File: cleaned_customers.csv
+Total Records: 998
+Total Columns: 6
+Columns: ['customer_id', 'customer_name', 'email', 'city', 'state', 'registration_date']
+Missing Values: 2
+Duplicate Rows: 0
+
+Data Types:
+customer_id          str
+customer_name        str
+email                str
+city                 str
+state                str
+registration_date    str
+dtype: object
+
+Sample Records:
+customer_id customer_name              email   city       state registration_date
+      C0001       Pooja 1 pooja1@example.com Mysuru   Karnataka        2022-01-26
+      C0002       Manoj 2 manoj2@example.com Mumbai Maharashtra        2022-09-08
+
+File: cleaned_products.csv
+Total Records: 198
+Total Columns: 5
+Columns: ['product_id', 'product_name', 'category', 'unit_price', 'supplier_name']
+Missing Values: 0
+Duplicate Rows: 0
+
+Data Types:
+product_id         str
+product_name       str
+category           str
+unit_price       int64
+supplier_name      str
+dtype: object
+
+Sample Records:
+product_id product_name   category  unit_price supplier_name
+     P0001     Jacket 1   Clothing       35858    Supplier_6
+     P0002      Mixer 2 Appliances       47758   Supplier_15
+
+File: cleaned_sales.csv
+Total Records: 9985
+Total Columns: 10
+Columns: ['transaction_id', 'customer_id', 'product_id', 'store_id', 'transaction_date', 'quantity', 'unit_price', 'discount', 'payment_mode', 'net_sales']
+Missing Values: 0
+Duplicate Rows: 0
+
+Data Types:
+transaction_id          str
+customer_id             str
+product_id              str
+store_id                str
+transaction_date        str
+quantity              int64
+unit_price            int64
+discount            float64
+payment_mode            str
+net_sales           float64
+dtype: object
+
+Sample Records:
+transaction_id customer_id product_id store_id transaction_date  quantity  unit_price  discount payment_mode  net_sales
+        T00001       C0721      P0181     S012       2025-01-02         5       33750       0.0         Cash   168750.0
+        T00002       C0180      P0147     S016       2024-07-11         4        2417     966.8          UPI     8701.2
+
+File: cleaned_stores.csv
+Total Records: 20
+Total Columns: 5
+Columns: ['store_id', 'store_name', 'city', 'state', 'store_manager']
+Missing Values: 0
+Duplicate Rows: 0
+
+Data Types:
+store_id         str
+store_name       str
+city             str
+state            str
+store_manager    str
+dtype: object
+
+Sample Records:
+store_id     store_name      city      state store_manager
+    S001 Retail Store 1   Chennai Tamil Nadu         Pooja
+    S002 Retail Store 2 Bengaluru  Karnataka         Vijay
+
+======================================================================
+REJECTED DATASETS
+======================================================================
+
+File: rejected_customers.csv
+Total Records: 2
+Total Columns: 7
+Columns: ['customer_id', 'customer_name', 'email', 'city', 'state', 'registration_date', 'rejection_reason']
+Missing Values: 0
+Duplicate Rows: 0
+
+File: rejected_products.csv
+Total Records: 2
+Total Columns: 6
+Columns: ['product_id', 'product_name', 'category', 'unit_price', 'supplier_name', 'rejection_reason']
+Missing Values: 0
+Duplicate Rows: 0
+
+File: rejected_sales.csv
+Total Records: 15
+Total Columns: 10
+Columns: ['transaction_id', 'customer_id', 'product_id', 'store_id', 'transaction_date', 'quantity', 'unit_price', 'discount', 'payment_mode', 'rejection_reason']
+Missing Values: 3
+Duplicate Rows: 0
+
+File: rejected_stores.csv
+Total Records: 0
+Total Columns: 6
+Columns: ['store_id', 'store_name', 'city', 'state', 'store_manager', 'rejection_reason']
+Missing Values: 0
+Duplicate Rows: 0
+
+======================================================================
+DATASET INSPECTION COMPLETED
+======================================================================

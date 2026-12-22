@@ -18,7 +18,8 @@ End-to-end Retail Sales Data Profiling, Python ETL Cleaning, Star Schema Design,
 10. [Database Loading](#database-loading)
 11. [Testing](#testing)
 12. [Validation](#validation)
-13. [Report Locations](#report-locations)
+13. [Dashboard](#Dashboard)
+14. [Report Locations](#report-locations)
 
 ---
 
@@ -211,6 +212,22 @@ Latest verified result: **`22 passed in 2.17s`**.
   *(Note: Live MySQL execution awaits local `.env` configuration and team schema alignment.)*
 
 ---
+
+## Dashboard 
+
+### Business Objective
+
+Develop an interactive Power BI dashboard using the MySQL data warehouse to analyze retail sales performance and support business decision-making.
+
+### Dashboard Screenshots
+
+#### Screenshot 1 – Retail Sales Overview Dashboard
+
+![Retail Sales Overview Dashboard](screenshots/Dashboard1.png)
+
+#### Screenshot 2 – Detailed Sales Analysis Dashboard
+
+![Detailed Sales Analysis Dashboard](screenshots/Dashboard2.png)
 
 ## Report Locations
 
